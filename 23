@@ -1,0 +1,42 @@
+import { useEffect, useState } from "react";
+
+interface AdPlaceholderProps {
+  type: 'banner' | 'in-feed' | 'fixed-bottom' | 'video';
+  onAdFinished?: () => void;
+}
+
+export default function AdPlaceholder({ type, onAdFinished }: AdPlaceholderProps) {
+  const [countdown, setCountdown] = useState(5);
+
+  useEffect(() => {
+    if (type === 'video' && onAdFinished) {
+      if (countdown > 0) {
+        const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+        return () => clearTimeout(timer);
+      } else {
+        onAdFinished();
+      }
+    }
+  }, [countdown, type, onAdFinished]);
+  
+  const baseStyle = "bg-gray-700 border border-dashed border-gray-500 flex items-center justify-center text-gray-400 text-sm";
+
+  if (type === 'banner') {
+    return <div className={`${baseStyle} w-full h-24 mb-4 rounded-lg`}>Responsive Banner Ad</div>;
+  }
+  if (type === 'in-feed') {
+    return <div className={`${baseStyle} w-full h-48 rounded-lg`}>In-Feed Ad</div>;
+  }
+  if (type === 'fixed-bottom') {
+    return <div className={`${baseStyle} fixed bottom-16 left-0 right-0 h-14 z-40`}>Fixed Bottom Banner Ad</div>
+  }
+  if (type === 'video') {
+    return (
+      <div className={`${baseStyle} w-full max-w-md h-64 rounded-lg flex-col`}>
+        <p>Video Ad Placeholder</p>
+        <p className="text-lg font-bold mt-2">Stream starts in {countdown}...</p>
+      </div>
+    );
+  }
+  return null;
+}

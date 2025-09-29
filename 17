@@ -1,0 +1,30 @@
+export interface Event {
+    id: number;
+    title: string;
+    description: string;
+    start_time: string;
+    sport: string;
+    team_a: string;
+    team_b: string;
+    team_a_logo: string;
+    team_b_logo: string;
+    is_live: boolean;
+    viewers: number;
+    stream_url?: string;
+  }
+  
+  export interface Profile {
+    id: string;
+    username: string;
+    avatar_url: string;
+    is_admin: boolean;
+  }
+  
+  export interface Message {
+    id: number;
+    user_id: string;
+    event_id: number;
+    content: string;
+    created_at: string;
+    profiles: Profile;
+  }
